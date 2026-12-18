@@ -1,0 +1,463 @@
+/* 全体のリセットと背景 */
+body {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  background-color: #f0f2f5;
+  margin: 0;
+  padding: 40px 20px;
+  min-height: 100vh; /* 画面の高さいっぱいにする */
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 500px;
+}
+
+.app-container.has-roulette {
+  max-width: 1100px;
+}
+
+/* 「ルーレットを作る」大きなクリック用ブロック */
+.create-block {
+  background-color: #38bdf8; /* 水色 */
+  border: 2px solid #38bdf8; /* 枠も水色 */
+  border-radius: 12px;
+  padding: 40px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  /* 文字をボタンの中心に寄せる */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* マウスを乗せたときは少し濃い水色に */
+.create-block:hover {
+  background-color: #0ea5e9;
+  border-color: #0ea5e9;
+}
+
+.plus-icon {
+  font-size: 32px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.create-block p {
+  margin: 0;
+  font-weight: bold;
+  font-size: 18px;
+  color: #ffffff; /* 白文字 */
+}
+
+/* 入力フォームのブロック */
+.form-block {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.form-block h2 {
+  margin-top: 0;
+  font-size: 20px;
+  color: #1e293b;
+}
+
+.input-group {
+  display: flex;
+  gap: 8px;
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+button {
+  padding: 10px 16px;
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.primary-btn {
+  background-color: #3b82f6;
+  color: white;
+}
+
+/* キャンセルボタン（薄い灰色） */
+.secondary-btn {
+  background-color: #e2e8f0;
+  color: #475569;
+}
+
+.secondary-btn:hover {
+  background-color: #cbd5e1;
+}
+
+/* ルーレットとボタンを縦に並べる */
+.roulette-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 400px;
+  max-width: 100%;
+}
+
+.result-text {
+  margin: 0;
+  min-height: 1.6em; /* 文字が出る前から高さを確保して、レイアウトがずれないようにする */
+  font-size: 24px;
+  font-weight: bold;
+  color: #000000;
+  text-align: center;
+  overflow-wrap: anywhere; /* 長い文字は折り返す */
+}
+
+/* ボタンの行：作成ボタンは左、回すボタンは右 */
+.roulette-controls {
+  display: flex;
+  align-items: center;
+}
+
+/* ルーレットの下に来た作成ボタンは、ボタンの大きさに縮める */
+.roulette-controls .create-block {
+  padding: 14px 28px;
+}
+
+/* 回すボタン（色・大きさは作成ボタンと同じ） */
+.spin-btn {
+  margin-left: auto; /* 作成ボタンが隠れていても右端に置く */
+  padding: 14px 28px;
+  background-color: #38bdf8;
+  border: 2px solid #38bdf8;
+  border-radius: 12px;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.spin-btn:hover:not(:disabled) {
+  background-color: #0ea5e9;
+  border-color: #0ea5e9;
+}
+
+/* 回っている間は押せない */
+.spin-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.form-error {
+  margin: 8px 0 0;
+  min-height: 1.2em; /* 文字が出る前から高さを確保して、レイアウトがずれないようにする */
+  color: #dc2626;
+  font-size: 14px;
+}
+
+#item-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.task-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.task-name {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.task-row input[type="text"] {
+  min-width: 0;
+}
+
+.task-btn {
+  padding: 6px 12px;
+  font-size: 14px;
+}
+
+.danger-btn {
+  background-color: #ef4444;
+}
+
+/*確認ダイアログ*/
+.dialog-overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.dialog {
+  background-color: #ffffff;
+  width: 90%;
+  max-width: 360px;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.dialog-message {
+  margin: 0 0 20px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #1e293b;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.dialog-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* ルーレット方式の選択 */
+.method-select {
+  margin-bottom: 16px;
+}
+
+.method-title {
+  margin: 0 0 8px;
+  font-weight: bold;
+  color: #1e293b;
+}
+
+.method-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.method-option input {
+  margin-top: 4px;
+}
+
+.method-note {
+  margin: 8px 0;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.method-select .secondary-btn {
+  padding: 6px 12px;
+  font-size: 14px;
+}
+
+/* ルーレット上の方式表示 */
+.method-badge {
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+  font-weight: bold;
+  color: #475569;
+}
+
+/* 左上のマイセットのボタン */
+.myset-bar {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.top-btn {
+  padding: 10px 20px;
+  background-color: #38bdf8;
+  border: 2px solid #38bdf8;
+  border-radius: 12px;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.top-btn:hover:not(:disabled) {
+  background-color: #0ea5e9;
+  border-color: #0ea5e9;
+}
+
+/* 重なる順番：マイセットの画面 < 確認ダイアログ */
+.myset-overlay {
+  z-index: 150;
+}
+
+#dialog-overlay {
+  z-index: 200;
+}
+
+/* ダイアログの中の入力欄 */
+.dialog input[type="text"] {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* マイセット一覧 */
+.myset-list {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  max-height: 50vh;
+  overflow-y: auto; /* 多いときは一覧の中だけスクロール */
+}
+
+.myset-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.myset-name {
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.myset-info {
+  flex-shrink: 0;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.myset-empty {
+  padding: 12px 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* マイセット一覧の画面は少し広くする */
+.dialog-wide {
+  max-width: 480px;
+}
+
+#myset-search-input {
+  margin-bottom: 12px;
+}
+
+/* 一覧の1行：上段（名前と情報）と下段（ボタン） */
+.myset-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.myset-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 今開いているマイセットの印 */
+.myset-current {
+  font-size: 13px;
+  font-weight: bold;
+  color: #0284c7;
+}
+
+/* 押せないボタンは薄く表示する */
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ルーレット上の表示（方式・マイセット名） */
+.roulette-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.myset-status {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  color: #64748b;
+}
+
+/* 未保存の変更があるとき */
+.myset-status.unsaved {
+  color: #dc2626;
+  font-weight: bold;
+}
+
+/* 表示・非表示を切り替えるクラス */
+.hidden {
+  display: none !important;
+}
+.roulette-area,
+.side-area {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.side-area > * {
+  width: 100%;
+  max-width: 500px;
+  box-sizing: border-box;
+}
+
+canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.stats-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 10px 20px;
+  background-color: #38bdf8;
+  border: 2px solid #38bdf8;
+  border-radius: 12px;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.stats-btn:hover {
+  background-color: #0ea5e9;
+  border-color: #0ea5e9;
+}

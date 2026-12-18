@@ -1,0 +1,145 @@
+/* ダークカラーのテーマ（style.css・status.css の後に読み込む） */
+:root {
+  color-scheme: dark; /* 入力欄やスクロールバーなどの標準部品も暗くする */
+  --bg: #0f172a; /* 画面の背景 */
+  --surface: #1e293b; /* カード・フォーム・ダイアログ */
+  --surface-2: #334155; /* 補助ボタンなど */
+  --border: #334155; /* 区切り線 */
+  --text: #e2e8f0; /* 通常の文字 */
+  --text-strong: #f8fafc; /* 見出し・強調の文字 */
+  --muted: #94a3b8; /* 補足の文字 */
+  --accent-text: #38bdf8; /* リンクなどの強調色 */
+  --error: #f87171; /* エラーの赤（暗い背景で読みやすい明るさ） */
+}
+
+/* 背景と基本の文字色 */
+body {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+/* カード・フォーム・ダイアログの面 */
+.form-block,
+.dialog,
+.status-message,
+.status-card {
+  background-color: var(--surface);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.dialog-overlay {
+  background-color: rgba(0, 0, 0, 0.65);
+}
+
+/* 見出し・強調の文字 */
+.form-block h2,
+.method-title,
+.dialog-message,
+.status-header h1,
+.status-card-title,
+.result-text {
+  color: var(--text-strong);
+}
+
+.status-message {
+  color: var(--text);
+}
+
+/* 補足の文字 */
+.method-note,
+.myset-info,
+.myset-empty,
+.myset-status,
+.status-card-meta,
+.status-table th {
+  color: var(--muted);
+}
+
+.method-badge {
+  color: #cbd5e1;
+}
+
+/* エラー・未保存の赤 */
+.form-error,
+.myset-status.unsaved {
+  color: var(--error);
+}
+
+/* リンク・「表示中」などの強調色 */
+.myset-current,
+.back-link {
+  color: var(--accent-text);
+}
+
+/* 区切り線 */
+.task-row,
+.myset-row,
+.status-table th,
+.status-table td {
+  border-bottom-color: var(--border);
+}
+
+.ratio-bar {
+  background-color: var(--border);
+}
+
+/* 入力欄 */
+input[type="text"] {
+  background-color: var(--bg);
+  border-color: #475569;
+  color: var(--text-strong);
+}
+
+input[type="text"]::placeholder {
+  color: #64748b;
+}
+
+input[type="radio"] {
+  accent-color: #38bdf8;
+}
+
+/* 補助ボタン（キャンセルなど） */
+.secondary-btn {
+  background-color: var(--surface-2);
+  color: var(--text);
+}
+
+.secondary-btn:hover {
+  background-color: #475569;
+}
+
+/* ボタンの色（すべて背景より薄い灰色にそろえる） */
+:root {
+  --btn-bg: #ff771ced; /* ふだんの色 */
+  --btn-bg-hover: #ff771cc8; /* マウスを乗せたときの色 */
+  --btn-text: #0f172a; /* ボタンの文字（薄い灰色の上でも読める濃い色） */
+}
+
+button,
+.create-block,
+.spin-btn,
+.top-btn,
+.stats-btn,
+.secondary-btn,
+.danger-btn {
+  background-color: var(--btn-bg);
+  border-color: var(--btn-bg);
+  color: var(--btn-text);
+}
+
+/* 「ルーレットを作る」の文字（元は白で指定されているため） */
+.create-block p {
+  color: var(--btn-text);
+}
+
+/* マウスを乗せたとき */
+button:hover:not(:disabled),
+.create-block:hover,
+.spin-btn:hover:not(:disabled),
+.top-btn:hover:not(:disabled),
+.stats-btn:hover,
+.secondary-btn:hover,
+.danger-btn:hover {
+  background-color: var(--btn-bg-hover);
+  border-color: var(--btn-bg-hover);
+}

@@ -1,0 +1,123 @@
+/* style.cssのbodyは画面中央に寄せる設定なので、統計画面は上寄せにする */
+body {
+  align-items: flex-start;
+}
+
+.status-container {
+  width: 100%;
+  max-width: 640px;
+}
+
+.status-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.status-header h1 {
+  margin: 0;
+  font-size: 24px;
+  color: #1e293b;
+}
+
+.back-link {
+  color: #0284c7;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.status-search {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+/* メッセージ・マイセットごとのカード */
+.status-message,
+.status-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.status-message {
+  color: #475569;
+  line-height: 1.7;
+}
+
+.status-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.status-card-title {
+  margin: 0;
+  font-size: 18px;
+  color: #1e293b;
+  overflow-wrap: anywhere;
+}
+
+.status-card-meta {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #64748b;
+}
+
+/* ランキングの表 */
+.status-table-wrap {
+  overflow-x: auto;
+}
+
+.status-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.status-table th,
+.status-table td {
+  padding: 8px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.status-table th {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.status-table .num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.status-table .task-cell {
+  overflow-wrap: anywhere;
+}
+
+/* 選出割合の棒 */
+.ratio-bar {
+  height: 6px;
+  margin-top: 4px;
+  background-color: #e2e8f0;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.ratio-bar-fill {
+  display: block;
+  height: 100%;
+  background-color: #38bdf8;
+}

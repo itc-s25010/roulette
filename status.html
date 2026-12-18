@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>タスクルーレット - 統計</title>
+    <link rel="stylesheet" href="cssFile/style.css" />
+    <link rel="stylesheet" href="statusFile/status.css" />
+    <link rel="stylesheet" href="cssFile/dark.css" />
+  </head>
+  <body>
+    <div class="status-container">
+      <div class="status-header">
+        <a href="index.html" class="back-link">← ルーレットに戻る</a>
+        <h1>統計</h1>
+      </div>
+
+      <div class="status-search">
+        <input
+          type="text"
+          id="status-search-input"
+          placeholder="マイセット名で検索（完全一致）"
+        />
+        <button id="status-search-btn">検索</button>
+      </div>
+
+      <div id="status-result"></div>
+    </div>
+
+    <!-- 確認ダイアログ（普段は隠れている） -->
+    <div id="dialog-overlay" class="dialog-overlay hidden">
+      <div class="dialog">
+        <p id="dialog-message" class="dialog-message"></p>
+        <div id="dialog-buttons" class="dialog-buttons"></div>
+      </div>
+    </div>
+
+    <script src="statusFile/statusCore.js"></script>
+    <script src="statusFile/status.js"></script>
+  </body>
+</html>

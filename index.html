@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ルーレットアプリ - ステップ1</title>
+    <!-- cssFileフォルダの中のstyle.cssを読み込む -->
+    <link rel="stylesheet" href="cssFile/style.css" />
+    <link rel="stylesheet" href="cssFile/dark.css" />
+  </head>
+  <body>
+    <div class="myset-bar">
+      <button id="myset-save-btn" class="top-btn">マイセット登録</button>
+      <button id="myset-update-btn" class="top-btn hidden">変更を保存</button>
+      <button id="myset-list-btn" class="top-btn">マイセット一覧</button>
+    </div>
+    <button id="status-btn" class="stats-btn">統計</button>
+    <div id="app-container" class="app-container">
+      <!-- 左側：ルーレット -->
+      <div id="roulette-area" class="roulette-area hidden">
+        <div class="roulette-wrap">
+          <div class="roulette-info">
+            <p id="method-badge" class="method-badge"></p>
+            <p id="myset-status" class="myset-status"></p>
+          </div>
+          <canvas id="roulette-canvas" width="400" height="400"></canvas>
+          <p id="result-text" class="result-text"></p>
+          <div id="roulette-controls" class="roulette-controls">
+            <!-- 作成ボタンは、ルーレットができるとここの左側へ移動する -->
+            <button id="spin-btn" class="spin-btn">回す</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右側：作成ボタンと入力フォーム -->
+      <div id="side-area" class="side-area">
+        <div id="create-trigger" class="create-block">
+          <p>ルーレットを作る</p>
+        </div>
+
+        <div id="form-container" class="form-block hidden">
+          <h2>ルーレットの項目を設定</h2>
+
+          <div class="method-select">
+            <div id="method-choices">
+              <p class="method-title">ルーレットの方式</p>
+              <label class="method-option">
+                <input type="radio" name="method" value="A" />
+                <span
+                  ><strong>A型</strong
+                  >：選ばれたタスクは自動で削除される（一度だけ達成すればよいタスク向け）</span
+                >
+              </label>
+              <label class="method-option">
+                <input type="radio" name="method" value="C" checked />
+                <span
+                  ><strong>C型</strong
+                  >：選ばれたタスクは残る（続けたいタスク向け・統計を取れる）</span
+                >
+              </label>
+            </div>
+            <p id="method-note" class="method-note hidden">
+              方式は作成後に変更できません。変えるには新しいルーレットを作成してください。
+            </p>
+            <button id="new-roulette-btn" class="secondary-btn hidden">
+              新しいルーレットを作る
+            </button>
+          </div>
+
+          <div class="input-group">
+            <input
+              type="text"
+              id="item-input"
+              placeholder="例：大吉、今日のランチ など"
+            />
+            <button id="add-btn">追加</button>
+            <button id="cancel-btn" class="secondary-btn">キャンセル</button>
+          </div>
+          <p id="form-error" class="form-error"></p>
+          <ul id="item-list"></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- マイセット登録の画面 -->
+    <div id="myset-save-overlay" class="dialog-overlay myset-overlay hidden">
+      <div class="dialog">
+        <p class="dialog-message">マイセットに登録</p>
+        <input
+          type="text"
+          id="myset-name-input"
+          placeholder="マイセット名（20文字まで）"
+        />
+        <p id="myset-name-error" class="form-error"></p>
+        <div class="dialog-buttons">
+          <button id="myset-save-ok">登録</button>
+          <button id="myset-save-cancel" class="secondary-btn">
+            キャンセル
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- マイセット一覧の画面 -->
+    <div id="myset-list-overlay" class="dialog-overlay myset-overlay hidden">
+      <div class="dialog dialog-wide">
+        <p class="dialog-message">マイセット一覧</p>
+        <input
+          type="text"
+          id="myset-search-input"
+          placeholder="マイセット名で検索"
+        />
+        <ul id="myset-list" class="myset-list"></ul>
+        <div class="dialog-buttons">
+          <button id="myset-list-close" class="secondary-btn">閉じる</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="dialog-overlay" class="dialog-overlay hidden">
+      <div class="dialog">
+        <p id="dialog-message" class="dialog-message"></p>
+        <div id="dialog-buttons" class="dialog-buttons"></div>
+      </div>
+    </div>
+
+    <!-- jsFileフォルダの中のroulette.jsを読み込む -->
+    <script src="jsFile/dom.js"></script>
+    <script src="jsFile/state.js"></script>
+    <script src="jsFile/utils.js"></script>
+    <script src="jsFile/storage.js"></script>
+    <script src="statusFile/statusCore.js"></script>
+    <script src="jsFile/draw.js"></script>
+    <script src="jsFile/tasks.js"></script>
+    <script src="jsFile/roulette.js"></script>
+    <script src="jsFile/myset.js"></script>
+    <script src="jsFile/main.js"></script>
+  </body>
+</html>
